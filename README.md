@@ -68,12 +68,6 @@ Set the working directory to the folder containing both the R script and the sam
 
 We have aimed to minimise the number of external R packages required to run the model. At a minimum, users need to install the tidyverse package (version 2.0.0).
 
-If it is not already installed, run the following command in R:
-
-```r
-install.packages("tidyverse")
-```
-
 **Step 5. Run the model**
 
 Execute the script sequentially, line by line, to understand the different modelling components and how the input data are used to estimate health-economic outcomes.
