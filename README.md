@@ -10,14 +10,14 @@ The primary purpose of sharing these materials is to ***help researchers to unde
 
 ## 2. Modelling framework and corresponding scripts
 
-The model framework consists of six components (corresponding source / script):
+Each component of the model framework and its corresponding script (where available) is listed below.
 
-1. Global CHIKV vector suitability was estimated using both random forest and boosted regression trees (BRT), vector occurrence data and environmental covariates. *(The corresponding scripts are not included in this repository, but the statistical approaches are similar to those implemented in Script 1.)*
-2. Global CHIKV suitability was estimated using BRT, recorded disease occurrence data and environmental covariates. *(Script: `script1_estimate CHIKV suitability.R`)*
-3. Historical patterns of the force of infection (FoI) in different areas of the world, estimated from seroprevalence data, were taken from [Kang et al](https://pubmed.ncbi.nlm.nih.gov/38342105/).
-4. The relationship between suitability and FoI was estimated using a logistic growth model. *(Script: `script2_predict foi and incidence.R`)*
-5. This relationship and estimates of the population at risk, derived from antibody prevalence estimates and a temperature-based mask to exclude areas deemed unlikely suitable for sustained mosquito survival and virus replication, were used to project average annual CHIKV infection incidence forward in time from 2025 to 2050. *(Script: `script3_project annual infection.R`)*
-6. A decision-analytic model was used to estimate country-specific health-economic outcomes of CHIKV infection with and without CHIKV vaccine administration. *(Script: `script4_estimate health economic burden and vaccine impact.R`)*
+1. Global CHIKV vector suitability was estimated using both random forest and boosted regression trees (BRT), vector occurrence data and environmental covariates. (The corresponding scripts are not included in this repository, but the statistical approaches are similar to those implemented in Script 1.)
+2. Global CHIKV suitability was estimated using BRT, recorded disease occurrence data and environmental covariates. (Script: `script1_estimate CHIKV suitability.R`)
+3. Historical patterns of the force of infection (FoI) in different areas of the world estimated from seroprevalence data were taken from [Kang et al](https://pubmed.ncbi.nlm.nih.gov/38342105/).
+4. The relationship between suitability and FoI was estimated using a logistic growth model. (Script: `script2_predict foi and incidence.R`)
+5. This relationship and estimates of the population at risk, derived from antibody prevalence estimates and a temperature-based mask to exclude areas deemed unlikely suitable for sustained mosquito survival and virus replication, were used to project average annual CHIKV infection incidence forward in time from 2025 to 2050. (Script: `script3_project annual infection.R`)
+6. A decision-analytic model was used to estimate country-specific health-economic outcomes of CHIKV infection with and without CHIKV vaccine administration. (Script: `script4_estimate health economic burden and vaccine impact.R`)
 
 ## 3. Running the health-economic model
 
@@ -25,7 +25,7 @@ The model framework consists of six components (corresponding source / script):
 
 #### Scripts 1–3: Suitability, FoI, and incidence estimation
 
-The input datasets required to run Scripts 1–3 are not included in this repository because of:
+The input datasets required to run Scripts 1–3 are not included in this repository for the following reasons:
 
 1. **Large data requirements**
 2. **High computational demands**
@@ -34,7 +34,7 @@ The scripts are provided to illustrate the modelling approaches used in the stud
 
 #### Script 4: Health-economic burden and vaccine impact
 
-For Script 4, we provide a minimum required dataset containing the parameters for the 1,000 probabilistic sensitivity analysis (PSA) iterations used in the original study. Because the estimated infections for all 1,000 iterations are very large, only 10 iterations of estimated infections are included in the sample dataset; the full set is provided separately in `data_inf_full.RData`.
+For Script 4, we provide a minimum required dataset containing the parameters for the 1,000 probabilistic sensitivity analysis (PSA) iterations used in the original study. Because the estimated infections for all 1,000 iterations are very large, only 10 iterations of estimated infections are included in the sample dataset. The full set of estimated infections is not included in this repository because it exceeds GitHub's file-size limit.
 
 The sample dataset is intended to allow researchers to:
 
@@ -47,14 +47,16 @@ The sample dataset is intended to allow researchers to:
 
 ### 3.2. Steps to run the model
 
+To run the decision-analytic model, follow these steps:
+
 **Step 1. Download the required files**
 
 Download the following two files and save them in the same folder:
 
 - `script4_estimate health economic burden and vaccine impact.R`
-- `data_script4.RData` (sample dataset; sufficient to understand the logic of the code)
+- `data_script4.RData`
 
-Optionally, also download `data_inf_full.RData` and save it in the same folder. This dataset enables the full analyses; however, it is large, and running the full analyses may take about one day on a computer with 32 GB of RAM.
+`data_script4.RData` is the sample dataset. It is sufficient to understand the logic of the code. It includes all 1,000 PSA iterations, except for the estimated infections, for which only 10 PSA iterations are included. The full set of estimated infections is not provided because it is very large and the full analyses take a long time to run; in practice, it also exceeds GitHub's file-size limit.
 
 **Step 2. Open the R script**
 
@@ -80,21 +82,17 @@ The file `data_script4.RData` contains the sample input data required to run Scr
 
 #### Datasets overview
 
+The following datasets are included:
+
 | Dataset | Description |
 |---------|-------------|
 | `ana_eco_country.rds` | List of country-specific economic parameters that remain constant across calendar years, ages, and sexes. Countries are identified using ISO3 3166-1 alpha-3 codes. |
 | `ana_eco_country_year_sg.rds` | List of country-specific economic parameters that vary by calendar year, age group, and/or sex. Age groups are coded as 1 = 0–9 years, 2 = 10–19 years, …, 8 = 70–79 years, and 9 = 80 years and above. |
-| `ana_epi_inf.rds` | Table of estimated numbers of CHIKV infections by age group, sex, country, and calendar year for each of the 10 sampled PSA iterations. (The full set of 1,000 PSA iterations is available in `data_inf_full.RData`.) |
+| `ana_epi_inf.rds` | Table of estimated numbers of CHIKV infections by age group, sex, country, and calendar year for each of the 10 sampled PSA iterations. (The full set of 1,000 PSA iterations is not included in this repository as described in Step 1.) |
 | `ana_epi_ly.rds` | Table of life expectancy by age group, sex, country, and calendar year. |
 | `ana_epi_oth.rds` | Other epidemiological parameters by age group and sex for each PSA iteration, including the probability of clinical events (e.g. symptomatic infection and severe symptoms), symptom duration and disability weights. |
 | `ana_pop.rds` | Table of population sizes by single year of age, sex, country, and calendar year. |
 | `ana_scn.rds` | List of vaccination scenario parameters, including the number of individuals vaccinated by age group, sex, country, and calendar year, and the assumed vaccine efficacy across 22 scenarios. Further details are provided below. |
-
-Running the full analyses requires the full set of 1,000 PSA iterations of estimated infections (`ana_epi_inf.rds`) and may take many hours of simulation. To avoid downloading a large dataset and long waiting times, `data_script4.RData` includes `ana_epi_inf.rds` with only 10 PSA iterations. The full `ana_epi_inf.rds` dataset is available by downloading `data_inf_full.RData` and loading it with:
-
-```r
-load("data_inf_full.RData")
-```
 
 #### Vaccination scenarios (`ana_scn.rds`)
 
@@ -135,7 +133,7 @@ The publication provides important context for understanding how the different m
 
 The materials provided in this repository are intended to promote **methodological transparency, model understanding, and reuse of the decision-analytic framework for new research questions and datasets**.
 
-Users should note that results generated using the sample dataset (from `data_script4.RData`) may differ from those reported in the publication because only 10 PSA iterations are provided. Analyses intended to produce robust estimates of uncertainty should use an appropriate number of PSA iterations.
+Users should note that results generated using the sample dataset (from `data_script4.RData`) may differ from those reported in the publication because only 10 PSA iterations of estimated infections are provided. Analyses intended to produce robust estimates of uncertainty should use an appropriate number of PSA iterations.
 
 ## 4. Publication
 
